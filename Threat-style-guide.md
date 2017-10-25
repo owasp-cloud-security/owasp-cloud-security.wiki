@@ -1,0 +1,3 @@
+"Can" versus "may be able to", "is able to"  …
+adam234 committed 3 days ago
+It's more definitiive and faster to read.
