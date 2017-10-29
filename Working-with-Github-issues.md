@@ -37,6 +37,10 @@ Github provides a Kanban board system that makes it easier to see issues group t
 * [AWS Threats](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/1)
 * [AWS BDD](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/2)
 * [Community](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/3)
+* [Azure Threats](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/4)
+* [Azure BDD](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/5)
+* [GCP Threats](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/6)
+* [GCP BDD](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/7)
 
 More boards can be added when required.
 
