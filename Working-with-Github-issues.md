@@ -32,7 +32,7 @@ Labels are used to group issues in a number of different ways and can be combine
 
 # Github projects
 
-Github provides a Kanban board system that makes it easier to see issues group together at the various stages of their life. There are currently three boards:
+Github provides a Kanban board system that makes it easier to see issues group together at the various stages of their life. There are currently seven boards:
 
 * [AWS Threats](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/1)
 * [AWS BDD](https://github.com/owasp-cloud-security/owasp-cloud-security/projects/2)
