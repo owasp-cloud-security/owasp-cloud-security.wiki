@@ -1,3 +1,5 @@
+Looking for a way to get involved in the project? Check out the [Getting involved](https://github.com/owasp-cloud-security/owasp-cloud-security/wiki/Getting-involved) page.
+
 To contribute a change:
 
 1. Fork the repository on Github
