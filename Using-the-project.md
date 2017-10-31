@@ -4,7 +4,7 @@ This project can be used in many different ways, but typically it will involve u
 
 There is no single correct way to threat model. There are different methodologies, each with differing levels of formality and strengths etc.  Formal threat modelling as part of the SDLC can seem like a daunting task, so this project aims to make it easier to get started with threat modelling cloud based products and services by providing a library of threats that other people have identified.
 
-If you're looking to do formal threat modelling sessions, you can reference the threats in the project as you work through the components of your cloud service. You may find that the threats in this project lead on to ideas for other cloud related threats, or perhaps they help you identified issues and assumptions in the design and architecture of your application. If you find new threats, please consider [contributing them back to the project](#discovering-new-threats)!
+If you're looking to do formal threat modelling sessions, you can reference the threats in the project as you work through the components of your cloud service. You may find that the threats in this project lead on to ideas for other cloud related threats, or perhaps they help you identified issues and assumptions in the design and architecture of your application. If you find new threats, please consider [contributing them back to the project](https://github.com/owasp-cloud-security/owasp-cloud-security/wiki/Getting-involved)!
 
 If you aren't running formal threat modelling sessions, then you can simply read through the threats and think about how they might apply to your product and service. If you think a threat is relevant, create a bug or story on your backlog to make sure you address it at some point.
 
