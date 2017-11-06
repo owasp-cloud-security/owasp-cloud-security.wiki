@@ -13,6 +13,9 @@ There are number of different BDD implementations:
 * [JBehave](http://jbehave.org/)
 * plus many more!
 
+Further reading and training on BDD:
+* [Hindsight Software](https://www.hindsightsoftware.com/collaborate)
+
 # Cloud
 
 If you're just getting started with the cloud, your best starting point will be the documentation provided by your cloud provider.
