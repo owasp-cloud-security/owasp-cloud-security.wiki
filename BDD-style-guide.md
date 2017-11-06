@@ -1,11 +1,38 @@
-“any stakeholder should understand the story”
+## Describing the Feature
 
-Keep all the feature descriptions following the In Order to……As a……I want.
+BDD isn't just about the Given When Then, we all need to understand why this is needed, what is the value to the organisation.
 
-Although not often used, given the complexities of security (and the need to make this project accessible to many all)
-we can also have multiple descriptions per feature explaining the value to different roles within security or stakeholders within entire organisations.
+***“any stakeholder should understand the story”***
+
+### Feature Title
+Feature titles are the starting point and should represent a brief summary of the feature.
+
+For example:
+```
+Feature: No sensitive data in user data.
+```
+
+Always remember this brief summary may be used as a reference point when reading through many features, so make it clear and understandable.
+
+### Feature Narrative
+Using the word narrative, instead of description, emphasises that this should tell a story and therefore be very similar to a User Story commonly written in Agile Backlogs.
+
+All of the feature narratives must follow the *In Order to……As a……I want*  pattern.  This is preferred style as the overall value is highlighted first.
+
+Example:
+```
+In order to prevent an information disclosure attack
+As a Privacy Officer
+I want user data to not contain sensitive information, mitigating against OCST-1.1.1
+
+```
+
+When writing the In Order To, always try to think of the value the feature will deliver and not focus on the solution, save that for the I Want.
+
+
+Additionally and although not often used, given the complexities of security (and the need to make this project accessible to all) we can also have multiple narratives per feature, explaining the value to different roles within security or stakeholders within entire organisations.
  
-So, for example:
+So, expanding on the example:
 
 ```
 In order to prevent an information disclosure attack
@@ -17,4 +44,52 @@ As an Infrastructure Engineer
 I want user data to not contain sensitive information
 ```
 
-When writing the In Order To, always try to think of the value the feature will deliver and not focus on the solution, save that for the I Want.
+
+
+
+## Getting the Scenarios right
+
+### Scenario Title
+
+A Scenario should always begin with a title and as with the feature title is a key part of the living documentation BDD can become.  Also for complex scenarios the title acts as a quick reference and unique identifier, especially when describing similar edge cases.
+
+Examples:
+```
+Scenario: Authorized change to user data is successful
+
+Scenario: Unauthorized change to user data fails
+```
+
+Style: Always indent your Scenarios within a Feature.
+
+Example:
+```
+Feature: User data is protected by restricted access permissions
+  In order to prevent an information disclosure attack
+  As a Privacy Officer
+  I want user data to not contain sensitive information, mitigating against OCST-1.1.1
+
+    Scenario: Verifying permissions on user data source
+      Given a user data source
+      When we look at the user data source permissions
+      Then they will only allow authorized entities to make changes to user data
+
+    Scenario: Authorized change to user data is successful
+      Given a user data source
+      When an authorized enitiy tries to change the content
+      Then the user data should be updated
+
+    Scenario: Unauthorized change to user data fails
+      Given a user data source
+      When an unauthorized entity tries to change the content
+      Then the user data is not updated and a permission error occurs
+```
+
+
+### The Given
+
+### The When
+
+### The Then
+
+
