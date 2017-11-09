@@ -1,3 +1,5 @@
+# BDD usage in general
+
 ## Describing the Feature
 
 BDD isn't just about the Given When Then, we all need to understand why this is needed, what is the value to the organisation.
@@ -44,8 +46,9 @@ As an Infrastructure Engineer
 I want user data to not contain sensitive information
 ```
 
+### Background
 
-
+TODO: General statement about the use of Background to add context to the scenarios. In implementation, the steps here are repeated for each scenario.
 
 ## Getting the Scenarios right
 
@@ -92,4 +95,30 @@ Feature: User data is protected by restricted access permissions
 
 ### The Then
 
+## Tagging
 
+TODO: How should tagging be used, if at all?
+
+## Language and style
+
+* Indentation
+* Assume the user is non-technical...don't use acronyms. Technical jargon is ok if it is generally understood in context. For example, a security project manager probably knows what a Web Application Firewall is and why it is used, even if they may not be able to build or operate one.
+
+# Threat features
+
+## Describing the threat feature
+
+### Feature Title
+
+The title must be prefixed with the threat ID. 
+
+## Background
+
+* Service
+* Components
+
+## Getting the scenarios right
+
+### Descriptive steps
+
+Threat stories are parsed for metadata. Not all steps need to be parsed, so these can be ignored by adding...
