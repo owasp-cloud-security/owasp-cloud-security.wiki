@@ -1,4 +1,4 @@
-# BDD usage in general
+# General usage
 
 ## Describing the Feature
 
@@ -19,14 +19,13 @@ Always remember this brief summary may be used as a reference point when reading
 ### Feature Narrative
 Using the word narrative, instead of description, emphasises that this should tell a story and therefore be very similar to a User Story commonly written in Agile Backlogs.
 
-All of the feature narratives must follow the *In Order to……As a……I want*  pattern.  This is preferred style as the overall value is highlighted first.
+All of the feature narratives must follow the *In Order to……As a……I want* pattern.  This is preferred style as the overall value is highlighted first.
 
 Example:
 ```
 In order to prevent an information disclosure attack
 As a Privacy Officer
 I want user data to not contain sensitive information, mitigating against OCST-1.1.1
-
 ```
 
 When writing the In Order To, always try to think of the value the feature will deliver and not focus on the solution, save that for the I Want.
@@ -97,7 +96,11 @@ Feature: User data is protected by restricted access permissions
 
 ## Tagging
 
-TODO: How should tagging be used, if at all?
+TODO: How should tagging be used, if at all? Examples:
+
+* Maturity of feature or scenarios (e.g. @recommended, @deprecated)
+* References to external standards or taxonomies (e.g. @pci or @pci-3.3.3)
+* Magic tags to help people implement BDD. E.g. prevent errors by tagging all scenarios with @disabled by default
 
 ## Language and style
 
@@ -110,12 +113,25 @@ TODO: How should tagging be used, if at all?
 
 ### Feature Title
 
-The title must be prefixed with the threat ID. 
+The title must be prefixed with the threat ID. Example:
+
+```
+Feature: OCST-1.1.1 User Data contains sensitive data
+```
 
 ## Background
 
 * Service
 * Components
+
+Example:
+
+```
+Background:
+  Given the AWS EC2 service
+  And the User Data component
+  And the API key component
+```
 
 ## Getting the scenarios right
 
