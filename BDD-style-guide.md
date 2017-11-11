@@ -137,4 +137,43 @@ Background:
 
 ### Descriptive steps
 
-Threat stories are parsed for metadata. Not all steps need to be parsed, so these can be ignored by adding...
+Threat stories are parsed for metadata. Not all steps need to be parsed, so these can be ignored by adding "[x]" to the end of the step. Effectively there's a catch-all step that does nothing when it matches on "[x]".
+
+### Given
+### When
+### Then
+
+* STRIDE attack
+
+## Language and style
+
+Write in definitive terms, e.g. "can" instead of "may be able to" or "is able to".
+
+# Mitigating features
+
+Name?
+
+* Threat mitigation features
+* Threat mitigation stories
+* Mitigating control features
+* Mitigating control stories
+* Mitigation features
+* Mitigation stories
+* Control features
+* Control stories
+
+## Describing the feature
+
+### Feature Title
+
+Should this have a reference? e.g. OCSM-1.2.3 or OCSM-9.2
+
+Threat references?
+
+## Background
+
+Perhaps threat references should go here
+
+## Getting the scenarios right
+
+Aproach to implementing the control. Success and failure scenarios.
