@@ -107,7 +107,7 @@ TODO: How should tagging be used, if at all? Examples:
 * Indentation
 * Assume the user is non-technical...don't use acronyms. Technical jargon is ok if it is generally understood in context. For example, a security project manager probably knows what a Web Application Firewall is and why it is used, even if they may not be able to build or operate one.
 
-# Threat features
+# Threat stories
 
 ## Describing the threat feature
 
@@ -149,18 +149,7 @@ Threat stories are parsed for metadata. Not all steps need to be parsed, so thes
 
 Write in definitive terms, e.g. "can" instead of "may be able to" or "is able to".
 
-# Mitigating features
-
-Name?
-
-* Threat mitigation features
-* Threat mitigation stories
-* Mitigating control features
-* Mitigating control stories
-* Mitigation features
-* Mitigation stories
-* Control features
-* Control stories
+# Control stories
 
 ## Describing the feature
 
@@ -176,4 +165,4 @@ Perhaps threat references should go here
 
 ## Getting the scenarios right
 
-Aproach to implementing the control. Success and failure scenarios.
+Approach to implementing the control. Success and failure scenarios.
