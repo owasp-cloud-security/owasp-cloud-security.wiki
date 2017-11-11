@@ -30,6 +30,7 @@ I want user data to not contain sensitive information, mitigating against OCST-1
 
 When writing the In Order To, always try to think of the value the feature will deliver and not focus on the solution, save that for the I Want.
 
+When writing the As A, refer to one of the personas defined on the [BDD personas]() Wiki page. This will help to keep things consistent in terms of assumptions and expectations. For example, you use Developer and I use SysAdmin, when really we're both considering the same sort of person described by the Engineer persona.
 
 Additionally and although not often used, given the complexities of security (and the need to make this project accessible to all) we can also have multiple narratives per feature, explaining the value to different roles within security or stakeholders within entire organisations.
  
