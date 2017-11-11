@@ -99,12 +99,12 @@ Feature: User data is protected by restricted access permissions
 
 Tagging can be used to add even more context in a way that is outside of the body of the story. You can add arbitrary @tags above the Feaure definition and above each scenario definitions. However, tags should also be used sparingly and you must only used the tags defined below to ensure consistency:
 
-### General tags
-
-#### Maturity of the feature or scenario
+### Maturity of the feature or scenario
 
 * @deprecated - The feature or scenario is no longer considered relevant but is being kept for reference purposes
 * @disabled - The feature or scenario should not be processed by a implementation tool. This is used by default on all scenarios to all the user to choose which scenario is relevant to them with causing a parsing errors.
+
+For all other available tags see the Tagging section for the threat and control stories below.
 
 ## Language and style
 
