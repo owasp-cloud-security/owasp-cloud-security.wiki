@@ -114,7 +114,8 @@ Two (2) spaces are used to indent blocks within the feature files.
 
 ### Writing style
 
-Assume the user is non-technical and either define or avoid acronyms. Technical jargon is ok if it is generally understood in context. For example, a security project manager probably knows what a Web Application Firewall is and why it is used, even if they may not be able to build or operate one.
+* Assume the user is non-technical and either define or avoid acronyms. Technical jargon is ok if it is generally understood in context. For example, a security project manager probably knows what a Web Application Firewall is and why it is used, even if they may not be able to build or operate one
+* Sentences should not end in a full stop (.)
 
 # Threat stories
 
