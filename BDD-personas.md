@@ -23,3 +23,25 @@ As you can see the attacker does not have a name, nor do we know anything about 
 Firstly, attribution is hard. The certainty you need when it comes to attribution will depend on the nature of your organisation. For a government, attribution is probably more important than for a tech startup. Also, governments are generically better funded and have access to better intelligence, so it doesn't make sense for a tech startup to put too much effort into attributing an attack. There is little to gain out of knowing more for most organisations.
 
 Secondly, and more importantly, any time spent thinking about the attacker is time not spent on building and refining threat models. For more information, see https://adam.shostack.org/blog/2016/04/think-like-an-attacker-is-an-opt-in-mistake/
+
+## Kate the security consultant
+
+### Motivation
+TODO
+
+### Capabilities
+* General technical ability: Medium
+* Security expertise: High
+* Cloud expertise: Low
+* Understanding of risk: High
+
+## Sameer the developer
+
+### Motivation
+TODO
+
+### Capabilities
+* General technical ability: High
+* Security expertise: Low
+* Cloud expertise: Medium
+* Understanding of risk: Low
