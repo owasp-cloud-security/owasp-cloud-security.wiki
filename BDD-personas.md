@@ -33,7 +33,7 @@ TODO
 * General technical ability: Medium
 * Security expertise: High
 * Cloud expertise: Low
-* Understanding of risk: High
+* Understanding of risk: Medium
 
 ## Sameer the developer
 
