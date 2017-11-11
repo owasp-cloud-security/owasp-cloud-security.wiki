@@ -46,9 +46,9 @@ As an Infrastructure Engineer
 I want user data to not contain sensitive information
 ```
 
-### Background
+## Background
 
-TODO: General statement about the use of Background to add context to the scenarios. In implementation, the steps here are repeated for each scenario.
+Background is used to add context to all of the scenarios for the feature. This is done by writing Given statements that are automatically prepended to each scenario when parsed by a tool, so these should be used sparingly and only when truly common to all scenarios. See the threat and control story sections below for specific  usage examples. 
 
 ## Getting the Scenarios right
 
@@ -97,16 +97,24 @@ Feature: User data is protected by restricted access permissions
 
 ## Tagging
 
-TODO: How should tagging be used, if at all? Examples:
+Tagging can be used to add even more context in a way that is outside of the body of the story. You can add arbitrary @tags above the Feaure definition and above each scenario definitions. However, tags should also be used sparingly and you must only used the tags defined below to ensure consistency:
 
-* Maturity of feature or scenarios (e.g. @recommended, @deprecated)
-* References to external standards or taxonomies (e.g. @pci or @pci-3.3.3)
-* Magic tags to help people implement BDD. E.g. prevent errors by tagging all scenarios with @disabled by default
+### General tags
+
+#### Maturity of the feature or scenario
+
+* @deprecated - The feature or scenario is no longer considered relevant but is being kept for reference purposes
+* @disabled - The feature or scenario should not be processed by a implementation tool. This is used by default on all scenarios to all the user to choose which scenario is relevant to them with causing a parsing errors.
 
 ## Language and style
 
-* Indentation
-* Assume the user is non-technical...don't use acronyms. Technical jargon is ok if it is generally understood in context. For example, a security project manager probably knows what a Web Application Firewall is and why it is used, even if they may not be able to build or operate one.
+### Indentation
+
+Two (2) spaces are used to indent blocks within the feature files.
+
+### Writing style
+
+Assume the user is non-technical and either define or avoid acronyms. Technical jargon is ok if it is generally understood in context. For example, a security project manager probably knows what a Web Application Firewall is and why it is used, even if they may not be able to build or operate one.
 
 # Threat stories
 
