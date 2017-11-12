@@ -47,8 +47,6 @@ As an Infrastructure Engineer
 I want user data to not contain sensitive information
 ```
 
-**Adding personas can be very useful for understanding the context, but if you have several narratives/personas (with their own scenarios) consider splitting into separate feature files.**
-
 ## Background
 
 Background is used to add context to all of the scenarios for the feature. This is done by writing Given statements that are automatically prepended to each scenario when parsed by a tool, so these should be used sparingly and only when truly common to all scenarios. See the threat and control story sections below for specific  usage examples. 
