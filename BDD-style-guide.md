@@ -37,6 +37,7 @@ Additionally and although not often used, given the complexities of security (an
 So, expanding on the example:
 
 ```
+Feature: No sensitive data in user data.
 In order to prevent an information disclosure attack
 As a Privacy Officer
 I want user data to not contain sensitive information, mitigating against OCST-1.1.1
@@ -45,6 +46,8 @@ In order to reduce the chances of infrastructure being overloaded by repeated at
 As an Infrastructure Engineer
 I want user data to not contain sensitive information
 ```
+
+**Adding personas can be very useful for understanding the context, but if you have several narratives/personas (with their own scenarios) consider splitting into separate feature files.**
 
 ## Background
 
