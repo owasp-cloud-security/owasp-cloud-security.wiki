@@ -296,6 +296,10 @@ Feature: OCSC-1.1.1 Access to the metadata service is restricted
 
 ## Background
 
+```
+Background:
+  Given the threat OCST-1.2.3 User Data contains sensitive data
+```
 
 ## Getting the scenarios right
 
