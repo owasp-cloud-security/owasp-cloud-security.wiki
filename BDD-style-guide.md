@@ -160,6 +160,22 @@ Two (2) spaces are used to indent blocks within the feature files.
 
 ## Describing the threat feature
 
+### Filename
+
+Threat stories are stored as **one threat per feature file**. The filename must match the following format:
+
+```
+ocst_<id_number>_<name>.feature
+```
+
+Where the id_number uses underscores (_) instead of periods (.) between numbers. The name must also be in snake_case.
+
+Example:
+
+```
+ocst_1_2_3_a_brief_description.feature
+```
+
 ### Feature Title
 
 The title must be prefixed with the threat ID. Example:
