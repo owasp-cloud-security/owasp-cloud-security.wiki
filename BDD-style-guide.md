@@ -95,6 +95,44 @@ Feature: User data is protected by restricted access permissions
 
 ### The Then
 
+### Use tables
+For any part of the scenario always consider using tables instead of excessive AND...AND...AND, when there are only subtle differences.  This makes scenarios much easier to read and understand.
+
+For example instead of:
+```
+Given a user datasource 
+and user Fred is part of group admin
+And user Wilma is part of group users
+And user Betty is part of group reporters
+When users access datasource
+Then Fred can delete data
+And Fred can create data
+And Fred can update data
+And Fred can read data
+And Wilma can create data
+And Wilma can read data
+And Betty can create data
+```
+You should use:
+
+```
+Given a user datasource and users are part of these Security groups:
+|User  |Group    |
+|Fred  |admin    |
+|Wilma |users    |
+|Betty |reporters|
+When users access datasource
+Then permissions/functions are:
+|User  |Function|
+|Fred  |delete  |
+|Fred  |create  |
+|Fred  |modify  |
+|Fred  |read    |
+|Wilma |create  |
+|Wilma |read    |
+|Betty |read    |
+```
+
 ## Tagging
 
 Tagging can be used to add even more context in a way that is outside of the body of the story. You can add arbitrary @tags above the Feaure definition and above each scenario definitions. However, tags should also be used sparingly and you must only used the tags defined below to ensure consistency:
