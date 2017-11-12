@@ -174,6 +174,8 @@ Example:
 ocst_1_2_3_a_brief_description.feature
 ```
 
+For more information on the threat story ID, see TODO.
+
 ## Describing the threat feature
 
 ### Feature Title
@@ -263,17 +265,37 @@ Write in definitive terms, e.g. "can" instead of "may be able to" or "is able to
 
 # Control stories
 
+## Filename
+
+Control stories are stored as **one control per feature file**. The filename must match the following format:
+
+```
+ocsc_<id_number>_<name>.feature
+```
+
+Where the id_number uses underscores (_) instead of periods (.) between numbers. The name must also be in snake_case.
+
+Example:
+
+```
+ocsc_1_2_3_restricted_access_to_metadata_service.feature
+ocsc_4_1_a_general_control.feature
+```
+
+For more information on the control story ID, see TODO.
+
 ## Describing the feature
 
 ### Feature Title
 
-Should this have a reference? e.g. OCSC-1.2.3 or OCSC-9.2
+The title must be prefixed with the control ID. Example:
 
-Threat references?
+```
+Feature: OCSC-1.1.1 Access to the metadata service is restricted
+```
 
 ## Background
 
-Perhaps threat references should go here
 
 ## Getting the scenarios right
 
