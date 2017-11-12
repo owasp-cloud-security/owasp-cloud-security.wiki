@@ -11,7 +11,7 @@ Feature titles are the starting point and should represent a brief summary of th
 
 For example:
 ```
-Feature: No sensitive data in user data.
+Feature: No sensitive data in user data
 ```
 
 Always remember this brief summary may be used as a reference point when reading through many features, so make it clear and understandable.
