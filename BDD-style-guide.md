@@ -172,8 +172,21 @@ Feature: OCST-1.1.1 User Data contains sensitive data
 
 ## Background
 
-* Service
-* Components
+For threats, Background is used to add context about the target service. The service and components can be identified using Given statements with the following structure:
+
+```
+Given the <service> service
+Given the <component> component
+```
+
+Example:
+
+```
+Background:
+  Given the AWS EC2 service
+  And the User Data component
+  And the Access key component
+```
 
 Example:
 
@@ -188,13 +201,47 @@ Background:
 
 ### Descriptive steps
 
-Threat stories are parsed for metadata. Not all steps need to be parsed, so these can be ignored by adding "[x]" to the end of the step. Effectively there's a catch-all step that does nothing when it matches on "[x]".
+Threat stories are parsed for metadata. Not all steps need to be parsed and are simply there to describe the threat, so these can be ignored by adding **"[x]"** to the end of the step. Effectively there's a catch-all step that does nothing when it matches on **"[x]"** for Given When and Then.
+
+Example:
+
+```
+Scenario: Exposure outside of the account
+  Given that API access is global [x]
+```
 
 ### Given
+
+There are no threat-specific Given steps.
+
 ### When
+
+There are no threat-specific When steps.
+
 ### Then
 
-* STRIDE attack
+There is one special Then step which is used to capture STRIDE categorisation about the attack scenario. The format is
+
+```
+Then the result is a successful <stride> attack
+```
+
+Where the stride value must be one of the following:
+
+* Spoofing
+* Tampering
+* Repudiation
+* Information disclosure
+* Denial of service
+* Elevation of privilege
+
+Example:
+
+```
+Then we can authenticate as the user [x]
+And the result is a successful Elevation of privilege attack
+And the result is a successful Information disclosure attack
+```
 
 ## Language and style
 
@@ -206,7 +253,7 @@ Write in definitive terms, e.g. "can" instead of "may be able to" or "is able to
 
 ### Feature Title
 
-Should this have a reference? e.g. OCSM-1.2.3 or OCSM-9.2
+Should this have a reference? e.g. OCSC-1.2.3 or OCSC-9.2
 
 Threat references?
 
