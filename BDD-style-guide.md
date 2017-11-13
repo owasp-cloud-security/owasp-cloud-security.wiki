@@ -158,6 +158,29 @@ Two (2) spaces are used to indent blocks within the feature files.
 
 # Threat stories
 
+## Example
+
+```
+Feature: OCST-1.3.1 Unprotected access keys
+  In order to escalate my privileges
+  As an attacker
+  I want the API access keys for a user to be exposed
+
+  Background:
+    Given the AWS IAM service
+    And the IAM user component
+    And the Access Key component
+
+  Scenario: Exposure outside of the account
+    Given that API access is global [x]
+    And the user has published their keys somewhere public [x]
+    When we scan for the exposed keys [x]
+    And we find them [x]
+    Then we can authenticate as the user [x]
+    And the result is a successful Elevation of privilege attack
+    And the result is a successful Information disclosure attack
+```
+
 ## Filename
 
 Threat stories are stored as **one threat per feature file**. The filename must match the following format:
