@@ -288,6 +288,26 @@ Write in definitive terms, e.g. "can" instead of "may be able to" or "is able to
 
 # Control stories
 
+## Example
+
+```
+Feature: Access to the metadata service is restricted
+  In order to prevent an information disclosure attack
+  As an engineer
+  I want the AWS EC2 metadata service to only be available locally on the instance
+
+  Background:
+    Given the AWS EC2 service
+    And the metadata component
+    And the OCST-1.1.3 Metadata Server Side Request Forgery threat
+
+  Scenario: Application is not vulnerable to Server Side Request Forgery
+    When we test the application running on EC2
+    Then it must not be vulnerable to SSRF
+    And the http:/169.254.169.254 host must not be callable through the application
+    And the result is a failed information disclosure attack 
+```
+
 ## Filename
 
 Control stories are stored as **one control per feature file**. The filename must match the following format:
