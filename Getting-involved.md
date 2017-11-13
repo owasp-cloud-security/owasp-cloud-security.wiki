@@ -9,7 +9,7 @@ There are a number of different ways you can participate in the project.
 The simplest way to get involved is to reach out to other members of the community. If you would like to ask questions, discuss ideas or problems, or even just share your thoughts you can do so in a number of ways:
 
 * [@OWASP_CloudSec on Twitter](twitter.com/owasp_cloudsec)
-* [#cloud-security on the OWASP Slack](https://owasp.slack.com/messages/C7FRASYET/) (subscribe here: https://owasp.herokuapp.com/)
+* [#cloud-security on the OWASP Slack](https://owasp.slack.com/messages/C7FRASYET/) (register here: https://owasp.herokuapp.com/)
 * Email - mailing list coming soon!
 
 If you would like to get in touch with the project leader directly, you can do so via email to fraser.scott@owasp.org
