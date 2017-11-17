@@ -44,7 +44,7 @@ The specification for the YAML files is defined here: https://github.com/owasp-c
 
 ## Running feature tests
 
-The BDD feature for the threat YAML files is tested using Python's behave package. A wrapper script will set the enviroment variable for the fiven threat file:
+The BDD feature for the threat YAML files is tested using Python's behave package. A wrapper script will set the enviroment variable for the given threat file:
 
      $ ./scripts/test_threat_file.sh aws/ec2/threats/ocst_1_1_2_user_data_tampering.yaml
 
