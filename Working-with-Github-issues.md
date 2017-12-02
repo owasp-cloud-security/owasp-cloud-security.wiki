@@ -8,8 +8,8 @@ Labels are used to group issues in a number of different ways and can be combine
 
 ## Subject
 
-* threat\_model
-* bdd\_feature
+* threat\_story
+* control\_story
 * community
 * documentation
 
