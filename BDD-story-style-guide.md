@@ -1,5 +1,7 @@
 # General usage
 
+Stories are written in a BDD language called Gherkin.
+
 ## Describing the Feature
 
 BDD isn't just about the Given When Then, we all need to understand why this is needed, what is the value to the organisation.
@@ -156,194 +158,76 @@ Two (2) spaces are used to indent blocks within the feature files.
 * Assume the user is non-technical and either define or avoid acronyms. Technical jargon is ok if it is generally understood in context. For example, a security project manager probably knows what a Web Application Firewall is and why it is used, even if they may not be able to build or operate one
 * Sentences should not end in a full stop (.)
 
-# Threat stories
+# Metadata
 
-## Example
+Gherkin is great for sharing information between people. It's simple, creates a consistent structure, and can be used in automation by writing steps for each Given When Then statement. However, we sometimes want to provide additional information that doesn't necessarily fit naturally into a story. For example an identifier, references, or some sort of categorisation. This information can then be used by tools outside of BDD to provide a richer ecosystem such as allowing the integration with external tools.
+
+This section documents how this additional data, or metadata, is represented in the threat and control stories.
+
+## General
+
+First, here's an example.
 
 ```
-Feature: OCST-1.3.1 Unprotected access keys
-  In order to escalate my privileges
+# Id: OCST-1.1.1
+# Status: Confirmed
+# Service: AWS EC2
+# Components:
+#   - User Data
+# STRIDE:
+#   - Elevation of privilege
+#   - Information disclosure
+# References:
+#   - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
+
+
+Feature: User Data contains sensitive information
+  In order to obtain sensitive information about the target
   As an attacker
-  I want the API access keys for a user to be exposed
-
-  Background:
-    Given the AWS IAM service
-    And the IAM user component
-    And the Access Key component
-
-  Scenario: Exposure outside of the account
-    Given that API access is global [x]
-    And the user has published their keys somewhere public [x]
-    When we scan for the exposed keys [x]
-    And we find them [x]
-    Then we can authenticate as the user [x]
-    And the result is a successful Elevation of privilege attack
-    And the result is a successful Information disclosure attack
+  I want the target to have inappropriately placed sensitive information in User Data that I can access
 ```
 
-## Filename
+The following formatting rules apply:
 
-Threat stories are stored as **one threat per feature file**. The filename must match the following format:
+* All comments from the start of the file up until the **Feature:** line are parsed for metadata
+* Each line contains a **Key: value** pair
+* Lists begin with an indented **-** on a new line and continue until the next **Key:**
+* Keys should begin with an capital letter for readability except for acronyms which call be all capitals 
+* In actual fact, the metadata is just lines of YAML prefixed with the comment **#** symbol
+* Any comments after the **Feature:** line are ignored
 
-```
-ocst_<id_number>_<name>.feature
-```
+## Threats
 
-Where the id_number uses underscores (_) instead of periods (.) between numbers. The name must also be in snake_case.
+The exact rules for threats are themselves express as a testable Gherkin feature file here: https://github.com/owasp-cloud-security/owasp-cloud-security/blob/master/features/threat_feature_file.feature
 
-Example:
+## Controls
 
-```
-ocst_1_2_3_a_brief_description.feature
-```
+## Validating feature file metadata
 
-For more information on the threat story ID, see TODO.
-
-## Describing the threat feature
-
-### Feature Title
-
-The title must be prefixed with the threat ID. Example:
+Feature file metadata can be validated using the **scripts/test_threat_metadata.sh** tool.
 
 ```
-Feature: OCST-1.1.1 User Data contains sensitive data
+$ ./scripts/test_threat_metadata.sh --all
+*** Testing ./features/aws/s3/threats/ocst_1_2_1_burying_in_object_version_history.feature
+Feature: Threat feature files # features/threat_feature_file.feature:1
+  In order to improve collaboration
+  As an OWASP Cloud Security project contributor
+  I want the threat feature files to contain the necessary metadata
+  Background: Locating and loading the threat feature file  # features/threat_feature_file.feature:6
+
+  Scenario: Threat files live inside a threats directory for each service  # features/threat_feature_file.feature:10
+    Given the filename in the "OCST_FILE" environment variable             # features/steps/steps.py:4 0.000s
+    And the threat feature file has been loaded                            # features/steps/steps.py:9 0.003s
+    Then the parent directory must be "threats"                            # features/steps/steps.py:32 0.000s
+...
+  Scenario: Documentation, standards and credit must be referenced  # features/threat_feature_file.feature:63
+    Given the filename in the "OCST_FILE" environment variable      # features/steps/steps.py:4 0.000s
+    And the threat feature file has been loaded                     # features/steps/steps.py:9 0.002s
+    Then the "References" field must exist                          # features/steps/steps.py:46 0.000s
+    And the "References" field must be a "list"                     # features/steps/steps.py:50 0.000s
+
+1 feature passed, 0 failed, 0 skipped
+10 scenarios passed, 0 failed, 0 skipped
+46 steps passed, 0 failed, 0 skipped, 0 undefined
+Took 0m0.031s
 ```
-
-## Background
-
-For threats, Background is used to add context about the target service. The service and components can be identified using Given statements with the following structure:
-
-```
-Given the <service> service
-Given the <component> component
-```
-
-Example:
-
-```
-Background:
-  Given the AWS EC2 service
-  And the User Data component
-  And the Access key component
-```
-
-Example:
-
-```
-Background:
-  Given the AWS EC2 service
-  And the User Data component
-  And the API key component
-```
-
-## Getting the scenarios right
-
-### Descriptive steps
-
-Threat stories are parsed for metadata. Not all steps need to be parsed and are simply there to describe the threat, so these can be ignored by adding **"[x]"** to the end of the step. Effectively there's a catch-all step that does nothing when it matches on **"[x]"** for Given When and Then.
-
-Example:
-
-```
-Scenario: Exposure outside of the account
-  Given that API access is global [x]
-```
-
-### Given
-
-There are no threat-specific Given steps.
-
-### When
-
-There are no threat-specific When steps.
-
-### Then
-
-There is one special Then step which is used to capture STRIDE categorisation about the attack scenario. The format is
-
-```
-Then the result is a successful <stride> attack
-```
-
-Where the stride value must be one of the following:
-
-* Spoofing
-* Tampering
-* Repudiation
-* Information disclosure
-* Denial of service
-* Elevation of privilege
-
-Example:
-
-```
-Then we can authenticate as the user [x]
-And the result is a successful Elevation of privilege attack
-And the result is a successful Information disclosure attack
-```
-
-## Language and style
-
-Write in definitive terms, e.g. "can" instead of "may be able to" or "is able to".
-
-# Control stories
-
-## Example
-
-```
-Feature: Access to the metadata service is restricted
-  In order to prevent an information disclosure attack
-  As an engineer
-  I want the AWS EC2 metadata service to only be available locally on the instance
-
-  Background:
-    Given the AWS EC2 service
-    And the metadata component
-    And the OCST-1.1.3 Metadata Server Side Request Forgery threat
-
-  Scenario: Application is not vulnerable to Server Side Request Forgery
-    When we test the application running on EC2
-    Then it must not be vulnerable to SSRF
-    And the http:/169.254.169.254 host must not be callable through the application
-    And the result is a failed information disclosure attack 
-```
-
-## Filename
-
-Control stories are stored as **one control per feature file**. The filename must match the following format:
-
-```
-ocsc_<id_number>_<name>.feature
-```
-
-Where the id_number uses underscores (_) instead of periods (.) between numbers. The name must also be in snake_case.
-
-Example:
-
-```
-ocsc_1_2_3_restricted_access_to_metadata_service.feature
-ocsc_4_1_a_general_control.feature
-```
-
-For more information on the control story ID, see TODO.
-
-## Describing the feature
-
-### Feature Title
-
-The title must be prefixed with the control ID. Example:
-
-```
-Feature: OCSC-1.1.1 Access to the metadata service is restricted
-```
-
-## Background
-
-```
-Background:
-  Given the threat OCST-1.2.3 User Data contains sensitive data
-```
-
-## Getting the scenarios right
-
-Approach to implementing the control. Success and failure scenarios.
