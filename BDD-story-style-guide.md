@@ -230,4 +230,7 @@ Feature: Threat feature files # features/threat_feature_file.feature:1
 10 scenarios passed, 0 failed, 0 skipped
 46 steps passed, 0 failed, 0 skipped, 0 undefined
 Took 0m0.031s
+
+*** Total test summary
+14 files tested, 0 failed
 ```
