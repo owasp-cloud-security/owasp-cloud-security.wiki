@@ -47,11 +47,9 @@ More boards can be added when required.
 Each board is made up columns that represent the various stages of a issue's life. They are:
 
 * Backlog - The list of issues that have been triaged onto the project and should be done at some point
-* Ready - The issues that have been prioritized and will be worked on next
+* Ready - The issues that have been prioritised and will be worked on next
 * In discussion - The issues require discussion and feedback from the community (community only)
-* Research - The issue is being researched (threats and BDD only)
-* Documentation - The research is complete and the threat or BDD story is being documented (threats and BDD only)
-* In progress - People are actively working on these issues (community only)
+* In progress - People are actively working on these issues
 * Review - These issues have been completed and require peer review from the community
 * Done - Completed issues are put here for visibility before being removed from the project
 
