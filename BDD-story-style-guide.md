@@ -93,10 +93,14 @@ Feature: User data is protected by restricted access permissions
 
 
 ### The Given
+The Given is the set-up for the scenario and should be used to set the pre-conditions.  Always think of the Given as the things you would have in place before running an automatic test.  For example, I would have a user datasource in place with a record called Fred before testing if the record could be retrieved.
 
 ### The When
+The When is the action(s) carried out or the actions under test.  The When should usually be the shortest of the three steps.  If your When is looking too long, consider what you should bring back into the Given as a pre-condition.
 
 ### The Then
+The results / expected outcomes, try to summarise but if needed use a table (see below) to make the results readable.  Always remember that BDD is about defining requirements in plain English, so avoid over complexity. 
+
 
 ### Use tables
 For any part of the scenario always consider using tables instead of excessive AND...AND...AND, when there are only subtle differences.  This makes scenarios much easier to read and understand.
